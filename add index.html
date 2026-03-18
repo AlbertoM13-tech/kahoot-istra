@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Calidad en 3 Segundos · ISTRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #E3001B;
+  --dark-red: #B5001A;
+  --black: #111111;
+  --charcoal: #1E1E1E;
+  --surface: #252525;
+  --border: rgba(255,255,255,0.08);
+  --text: #F5F5F5;
+  --muted: rgba(255,255,255,0.5);
+  --green: #22c55e;
+  --wrong: #ef4444;
+  --opt-a: #E3001B;
+  --opt-b: #0EA5E9;
+  --opt-c: #F97316;
+  --opt-d: #22C55E;
+  --r: 12px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ─── LAYOUT ─────────────────────────── */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen { display: none; flex-direction: column; min-height: 100vh; }
+.screen.active { display: flex; }
+
+/* ─── TOPBAR ─────────────────────────── */
+.topbar {
+  background: var(--red);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+}
+.logo span { opacity: 0.7; font-weight: 400; font-size: 13px; display: block; letter-spacing: 0; }
+.pin-chip {
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 8px;
+  letter-spacing: 4px;
+}
+
+/* ─── CONTENT AREA ───────────────────── */
+.content {
+  flex: 1;
+  padding: 20px 16px 32px;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ─── HERO ───────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 28px 0 20px;
+}
+.hero-icon {
+  width: 64px; height: 64px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px;
+}
+.hero-icon svg { width: 32px; height: 32px; }
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px; font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+.hero p {
+  font-size: 14px; color: var(--muted);
+  margin-top: 6px;
+}
+
+/* ─── TABS ───────────────────────────── */
+.tabs {
+  display: flex; gap: 6px;
+  background: var(--surface);
+  padding: 5px;
+  border-radius: var(--r);
+  margin-bottom: 20px;
+}
+.tab {
+  flex: 1; padding: 9px;
+  border: none; border-radius: 8px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted);
+  transition: all .2s;
+}
+.tab.active { background: var(--red); color: #fff; }
+
+/* ─── FORM ───────────────────────────── */
+.form-group { margin-bottom: 14px; }
+.form-label {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .8px;
+  color: var(--muted); margin-bottom: 6px; display: block;
+}
+input, select {
+  width: 100%; padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  appearance: none;
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus, select:focus { border-color: var(--red); }
+input.pin-input {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 32px; font-weight: 700;
+  text-align: center; letter-spacing: 8px;
+}
+input::placeholder { color: rgba(255,255,255,0.2); }
+
+/* ─── BUTTONS ────────────────────────── */
+.btn {
+  display: block; width: 100%;
+  padding: 14px;
+  border: none; border-radius: var(--r);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700;
+  cursor: pointer;
+  letter-spacing: .5px;
+  transition: all .15s;
+  margin-bottom: 10px;
+}
+.btn-red { background: var(--red); color: #fff; }
+.btn-red:hover { background: var(--dark-red); transform: translateY(-1px); }
+.btn-red:active { transform: translateY(0); }
+.btn-ghost {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+/* ─── PLAYERS GRID ───────────────────── */
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+.player-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text);
+  display: flex; align-items: center; gap: 7px;
+  animation: popIn .3s ease;
+}
+.player-chip::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ─── SHARE BOX ──────────────────────── */
+.share-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.share-box .share-label {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .8px;
+  color: var(--muted); margin-bottom: 6px;
+}
+.share-url {
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px; color: var(--muted);
+  word-break: break-all;
+  margin-bottom: 10px;
+  background: rgba(0,0,0,0.3);
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.share-btn {
+  padding: 7px 14px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background .15s;
+}
+.share-btn:hover { background: rgba(255,255,255,0.14); }
+
+/* ─── COUNTDOWN ──────────────────────── */
+.countdown-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 100;
+  align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.countdown-overlay.show { display: flex; }
+.countdown-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 120px; font-weight: 800;
+  color: var(--red);
+  animation: pulse .9s ease infinite;
+}
+.countdown-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 600;
+  color: var(--muted); margin-top: 8px;
+}
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+/* ─── QUESTION HEADER ────────────────── */
+.q-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.q-badge {
+  background: var(--red);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700;
+  padding: 3px 12px; border-radius: 20px;
+  color: #fff; white-space: nowrap;
+}
+.timer-wrap { flex: 1; }
+.timer-bar {
+  height: 8px;
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.timer-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 4px;
+  transition: width .15s linear, background .3s;
+}
+.timer-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--text); min-width: 28px; text-align: right;
+}
+
+/* ─── QUESTION TEXT ──────────────────── */
+.q-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.q-pts-hint {
+  font-size: 12px; color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* ─── OPTIONS ────────────────────────── */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.opt-btn {
+  padding: 14px 12px;
+  border: none; border-radius: var(--r);
+  font-family: 'Barlow', sans-serif;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  display: flex; align-items: center; gap: 10px;
+  color: #fff;
+  transition: all .15s;
+  position: relative;
+  overflow: hidden;
+}
+.opt-btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); }
+.opt-btn:active:not(:disabled) { transform: translateY(0); }
+.opt-btn:disabled { cursor: default; }
+.opt-btn.reveal-correct {
+  animation: bounceIn .4s ease;
+  outline: 3px solid #fff;
+}
+.opt-btn.reveal-wrong { filter: brightness(0.45) grayscale(.5); }
+@keyframes bounceIn {
+  0%   { transform: scale(.95); }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.opt-a { background: var(--opt-a); }
+.opt-b { background: var(--opt-b); }
+.opt-c { background: var(--opt-c); }
+.opt-d { background: var(--opt-d); }
+.opt-icon {
+  width: 28px; height: 28px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+
+/* ─── RESULT BANNER ──────────────────── */
+.result-banner {
+  border-radius: var(--r);
+  padding: 16px;
+  text-align: center;
+  margin-top: 14px;
+  animation: slideUp .3s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.result-banner.correct { background: rgba(34,197,94,.15); border: 1px solid rgba(34,197,94,.4); }
+.result-banner.wrong   { background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.4); }
+.result-banner .rb-pts {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px; font-weight: 800;
+  color: var(--text);
+}
+.result-banner .rb-exp {
+  font-size: 13px; color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ─── LEADERBOARD ────────────────────── */
+.lb-list { margin: 0 0 14px; }
+.lb-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 7px;
+  transition: all .2s;
+}
+.lb-row.rank-1 { background: rgba(202,138,4,.15); border-color: rgba(202,138,4,.4); }
+.lb-row.rank-2 { background: rgba(148,163,184,.1); border-color: rgba(148,163,184,.3); }
+.lb-row.rank-3 { background: rgba(217,119,6,.1); border-color: rgba(217,119,6,.3); }
+.lb-row.is-me  { border-color: var(--red); }
+.lb-medal { font-size: 20px; min-width: 28px; text-align: center; }
+.lb-name-wrap { flex: 1; }
+.lb-name {
+  font-size: 14px; font-weight: 600; color: var(--text);
+}
+.lb-bar-wrap { height: 3px; background: rgba(255,255,255,.1); border-radius: 2px; margin-top: 4px; }
+.lb-bar { height: 3px; background: var(--red); border-radius: 2px; }
+.lb-score {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700; color: var(--red);
+}
+
+/* ─── WAIT SCREEN ────────────────────── */
+.wait-center {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+}
+.spinner {
+  width: 44px; height: 44px;
+  border: 4px solid rgba(255,255,255,.1);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.wait-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px; font-weight: 700; color: var(--text);
+  margin-bottom: 6px;
+}
+.wait-sub { font-size: 14px; color: var(--muted); }
+.score-pill {
+  background: rgba(227,0,27,.15);
+  border: 1px solid rgba(227,0,27,.3);
+  border-radius: 50px;
+  padding: 10px 24px;
+  margin-top: 20px;
+}
+.score-pill .sp-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+.score-pill .sp-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px; font-weight: 800; color: var(--red);
+  line-height: 1;
+}
+
+/* ─── STAT GRID ──────────────────────── */
+.stat-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+  margin-bottom: 16px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px; text-align: center;
+}
+.stat-card .sv {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px; font-weight: 700; color: var(--red);
+}
+.stat-card .sl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ─── ANSWERED COUNT ─────────────────── */
+.answered-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin: 10px 0;
+  font-size: 13px; color: var(--muted);
+}
+.answered-dots {
+  display: flex; gap: 4px; flex-wrap: wrap; justify-content: center;
+}
+.adot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  transition: background .2s;
+}
+.adot.done { background: var(--green); }
+
+/* ─── INFO BOX ───────────────────────── */
+.info-box {
+  background: var(--surface);
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: 12px 14px;
+  font-size: 13px; color: var(--muted);
+  line-height: 1.6; margin: 10px 0;
+}
+
+/* ─── ERROR TOAST ────────────────────── */
+.toast {
+  position: fixed; bottom: 20px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #ef4444;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 14px; font-weight: 600;
+  opacity: 0; pointer-events: none;
+  transition: all .3s;
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─── SECTION TITLE ──────────────────── */
+.section-title {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .8px;
+  color: var(--muted); margin-bottom: 8px;
+}
+
+/* ─── DIVIDER ────────────────────────── */
+hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* ─── QR CONTAINER ───────────────────── */
+#qr-wrap {
+  display: flex; justify-content: center;
+  margin: 14px 0;
+}
+#qr-wrap img, #qr-wrap canvas {
+  border-radius: 10px;
+  border: 4px solid #fff;
+}
+
+/* ─── RESPONSIVE ─────────────────────── */
+@media (max-width: 400px) {
+  .options { grid-template-columns: 1fr; }
+  .opt-btn { font-size: 14px; }
+  .q-text { font-size: 18px; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ─── ANIMATIONS ─────────────────────── */
+.fade-in { animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- COUNTDOWN OVERLAY -->
+  <div class="countdown-overlay" id="countdown-overlay">
+    <div class="countdown-num" id="countdown-num">3</div>
+    <div class="countdown-label">¡Prepárate!</div>
+  </div>
+
+  <!-- ══ SCREEN: LANDING ══════════════════════════════════════════════════ -->
+  <div class="screen active" id="scr-land">
+    <div class="topbar">
+      <div class="logo">ISTRA <span>Tecnología en Seguros</span></div>
+    </div>
+    <div class="content">
+      <div class="hero">
+        <div class="hero-icon">
+          <svg fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>
+          </svg>
+        </div>
+        <h1>Calidad en<br>3 Segundos</h1>
+        <p>Quiz multijugador · ISO 9001:2015 Requisito 7.3</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-host" onclick="switchTab('host')">Ser anfitrión</button>
+        <button class="tab" id="tab-join" onclick="switchTab('join')">Unirse al quiz</button>
+      </div>
+
+      <!-- HOST PANE -->
+      <div id="pane-host">
+        <div class="form-group">
+          <label class="form-label">Tiempo por pregunta</label>
+          <select id="sel-tpq">
+            <option value="10">10 segundos — difícil</option>
+            <option value="15" selected>15 segundos — normal</option>
+            <option value="20">20 segundos — relajado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Número de preguntas</label>
+          <select id="sel-nq">
+            <option value="5">5 preguntas — rápido</option>
+            <option value="10" selected>10 preguntas — completo</option>
+            <option value="15">15 preguntas — extendido</option>
+          </select>
+        </div>
+        <button class="btn btn-red" onclick="createRoom()">Crear sala</button>
+        <div class="info-box">
+          Tras crear la sala obtendrás un <strong style="color:#fff">PIN de 4 dígitos</strong> y un enlace para compartir. Cada participante entra desde su celular o laptop y responde en tiempo real.
+        </div>
+      </div>
+
+      <!-- JOIN PANE -->
+      <div id="pane-join" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Tu nombre</label>
+          <input id="inp-name" placeholder="Escribe tu nombre..." maxlength="18" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label">PIN de sala</label>
+          <input id="inp-pin" class="pin-input" placeholder="0000" maxlength="4"
+            oninput="this.value=this.value.replace(/\D/g,'')" inputmode="numeric" autocomplete="off">
+        </div>
+        <button class="btn btn-red" onclick="joinRoom()">Unirse</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: HOST LOBBY ════════════════════════════════════════════════ -->
+  <div class="screen" id="scr-lobby">
+    <div class="topbar">
+      <div class="logo">ISTRA <span>Sala de espera</span></div>
+      <div class="pin-chip" id="h-pin-display">—</div>
+    </div>
+    <div class="content fade-in">
+      <div class="share-box">
+        <div class="share-label">Enlace para participantes</div>
+        <div class="share-url" id="share-url-display">—</div>
+        <div class="share-actions">
+          <button class="share-btn" onclick="copyLink()">Copiar enlace</button>
+          <button class="share-btn" onclick="shareNative()">Compartir</button>
+          <button class="share-btn" onclick="showQR()">Ver QR</button>
+        </div>
+      </div>
+
+      <div id="qr-section" style="display:none">
+        <div id="qr-wrap"></div>
+        <button class="share-btn" style="margin:0 auto 10px;display:block" onclick="hideQR()">Cerrar QR</button>
+      </div>
+
+      <div class="section-title">Jugadores conectados (<span id="h-pcount">0</span>)</div>
+      <div class="players-grid" id="h-pgrid">
+        <div style="font-size:13px;color:var(--muted);grid-column:1/-1">Esperando jugadores...</div>
+      </div>
+
+      <button class="btn btn-red" onclick="startGame()">Iniciar quiz</button>
+      <button class="btn btn-ghost" onclick="leaveRoom()">Cancelar sala</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: HOST QUESTION ════════════════════════════════════════════ -->
+  <div class="screen" id="scr-hq">
+    <div class="topbar">
+      <div class="logo">ISTRA <span>Anfitrión</span></div>
+      <div class="pin-chip" id="hq-pin">—</div>
+    </div>
+    <div class="content fade-in">
+      <div class="q-header">
+        <span class="q-badge" id="hq-num">P 1/10</span>
+        <div class="timer-wrap">
+          <div class="timer-bar"><div class="timer-fill" id="hq-tfill"></div></div>
+        </div>
+        <span class="timer-num" id="hq-tnum">15</span>
+      </div>
+      <div class="q-text" id="hq-text"></div>
+      <div class="q-pts-hint">Máx. 1000 pts · más rápido = más puntos</div>
+      <div class="options" id="hq-opts"></div>
+      <div id="hq-res" style="display:none"></div>
+      <div class="answered-row" id="hq-answered-row" style="display:none">
+        <span id="hq-answered-txt"></span>
+        <div class="answered-dots" id="hq-dots"></div>
+      </div>
+      <button class="btn btn-red" id="hq-nxt" style="display:none;margin-top:12px" onclick="hostNext()"></button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: HOST LEADERBOARD ════════════════════════════════════════ -->
+  <div class="screen" id="scr-hlb">
+    <div class="topbar">
+      <div class="logo">ISTRA <span id="hlb-sub">Posiciones</span></div>
+      <div class="pin-chip" id="hlb-pin">—</div>
+    </div>
+    <div class="content fade-in">
+      <div class="lb-list" id="hlb-list"></div>
+      <button class="btn btn-red" id="hlb-btn" onclick="hostLbNext()"></button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: HOST FINAL ════════════════════════════════════════════════ -->
+  <div class="screen" id="scr-hfinal">
+    <div class="topbar">
+      <div class="logo">ISTRA <span>Resultados finales</span></div>
+    </div>
+    <div class="content fade-in">
+      <div style="text-align:center;padding:1rem 0">
+        <div style="font-size:48px;margin-bottom:8px">🏆</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--text)">Quiz terminado</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:3px">ISO 9001:2015 · Requisito 7.3</div>
+      </div>
+      <div class="stat-grid" id="hf-stats"></div>
+      <div class="lb-list" id="hf-list"></div>
+      <button class="btn btn-red" onclick="resetAll()">Nueva partida</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: PLAYER WAIT ══════════════════════════════════════════════ -->
+  <div class="screen" id="scr-pwait">
+    <div class="topbar">
+      <div class="logo">ISTRA <span>Calidad en 3 Segundos</span></div>
+    </div>
+    <div class="wait-center">
+      <div class="spinner"></div>
+      <div class="wait-name" id="pw-name">¡Hola!</div>
+      <div class="wait-sub">Conectado · esperando al anfitrión...</div>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">
+        Sala <span style="color:var(--text);font-weight:600;letter-spacing:2px" id="pw-pin-display"></span>
+      </div>
+      <div style="margin-top:8px;font-size:13px;color:var(--muted)" id="pw-pcount"></div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: PLAYER QUESTION ══════════════════════════════════════════ -->
+  <div class="screen" id="scr-pq">
+    <div class="topbar">
+      <div class="logo">ISTRA <span id="pq-sub">P 1 de 10</span></div>
+    </div>
+    <div class="content fade-in">
+      <div class="q-header">
+        <span class="q-badge" id="pq-num">P 1</span>
+        <div class="timer-wrap">
+          <div class="timer-bar"><div class="timer-fill" id="pq-tfill"></div></div>
+        </div>
+        <span class="timer-num" id="pq-tnum">15</span>
+      </div>
+      <div class="q-text" id="pq-text"></div>
+      <div class="options" id="pq-opts"></div>
+      <div id="pq-res" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: PLAYER WAIT NEXT ═════════════════════════════════════════ -->
+  <div class="screen" id="scr-pwnext">
+    <div class="topbar">
+      <div class="logo">ISTRA <span>Calidad en 3 Segundos</span></div>
+    </div>
+    <div class="wait-center">
+      <div style="font-size:52px;margin-bottom:10px" id="pwnext-icon">✅</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:var(--text)" id="pwnext-pts"></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:5px">Esperando siguiente pregunta...</div>
+      <div class="score-pill">
+        <div class="sp-label">Puntaje total</div>
+        <div class="sp-val" id="pwnext-total">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: PLAYER FINAL ═════════════════════════════════════════════ -->
+  <div class="screen" id="scr-pfinal">
+    <div class="topbar">
+      <div class="logo">ISTRA <span>Resultados</span></div>
+    </div>
+    <div class="content fade-in">
+      <div style="text-align:center;padding:1rem 0 .5rem">
+        <div style="font-size:44px">🏁</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--text);margin-top:6px" id="pf-name"></div>
+        <div style="font-size:13px;color:var(--muted);margin-top:3px">ISO 9001:2015 · Quiz terminado</div>
+      </div>
+      <div class="stat-grid" style="grid-template-columns:1fr 1fr;margin:14px 0" id="pf-stats"></div>
+      <div class="lb-list" id="pf-lb"></div>
+      <button class="btn btn-red" onclick="resetAll()">Jugar de nuevo</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ─── STATE ────────────────────────────────────────────────────────────────────
+const S = {
+  ws: null, role: null, pin: null,
+  name: null, pid: null,
+  myScore: 0, timerInterval: null,
+  totalPlayers: 0, currentAns: null,
+  qStartTs: 0, tpq: 15, totalQ: 10,
+  qNum: 0,
+};
+
+const MEDALS = ['🥇','🥈','🥉','4º','5º','6º','7º','8º','9º','10º'];
+const OPT_COLORS = ['opt-a','opt-b','opt-c','opt-d'];
+const OPT_ICONS = ['▲','●','■','★'];
+
+// ─── UTILITIES ────────────────────────────────────────────────────────────────
+function $(id){ return document.getElementById(id) }
+function esc(s){ const d=document.createElement('div');d.textContent=s||'';return d.innerHTML }
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+function toast(msg, dur=3000){
+  const t=$('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+function setTimer(pfx, tpq, startTs, onEnd){
+  clearInterval(S.timerInterval);
+  const fill=$(pfx+'-tfill'), num=$(pfx+'-tnum');
+  function tick(){
+    const left = Math.max(0, tpq - (Date.now()-startTs)/1000);
+    if(fill) fill.style.width = Math.round((left/tpq)*100)+'%';
+    if(fill){
+      if(left<5) fill.style.background='#ef4444';
+      else if(left<tpq*.4) fill.style.background='#f97316';
+      else fill.style.background='var(--red)';
+    }
+    if(num) num.textContent = Math.max(0,Math.ceil(left));
+    if(left<=0){ clearInterval(S.timerInterval); if(onEnd) onEnd(); }
+  }
+  tick();
+  S.timerInterval = setInterval(tick, 150);
+}
+
+function sortedScores(scores){
+  return [...scores].sort((a,b)=>b.score-a.score);
+}
+
+function renderLb(containerId, scores, myPid=null, maxScore=null){
+  const sorted = sortedScores(scores);
+  const max = maxScore || sorted[0]?.score || 1;
+  $(containerId).innerHTML = sorted.slice(0,10).map(({name,score,pid},i)=>{
+    const isMe = pid && pid===myPid;
+    return `<div class="lb-row rank-${i+1<=3?i+1:''} ${isMe?'is-me':''}">
+      <span class="lb-medal">${MEDALS[i]||'#'+(i+1)}</span>
+      <div class="lb-name-wrap">
+        <div class="lb-name">${esc(name)}${isMe?' (tú)':''}</div>
+        <div class="lb-bar-wrap"><div class="lb-bar" style="width:${Math.round((score/max)*100)}%"></div></div>
+      </div>
+      <span class="lb-score">${score}</span>
+    </div>`;
+  }).join('');
+}
+
+// ─── WS CONNECTION ────────────────────────────────────────────────────────────
+function connect(onOpen){
+  const proto = location.protocol==='https:'?'wss':'ws';
+  const url = `${proto}://${location.host}`;
+  S.ws = new WebSocket(url);
+  S.ws.onopen = onOpen;
+  S.ws.onmessage = e => handleMsg(JSON.parse(e.data));
+  S.ws.onerror = () => toast('Error de conexión. Recarga la página.');
+  S.ws.onclose = () => {
+    if(S.role) toast('Conexión perdida. Recargando...');
+    setTimeout(()=>location.reload(), 2000);
+  };
+}
+
+function send(data){ if(S.ws?.readyState===1) S.ws.send(JSON.stringify(data)) }
+
+// ─── MESSAGE HANDLER ──────────────────────────────────────────────────────────
+function handleMsg(msg){
+  switch(msg.type){
+
+    case 'room_created':
+      S.pin=msg.pin; S.tpq=msg.tpq; S.totalQ=msg.nq;
+      $('h-pin-display').textContent=msg.pin;
+      $('hq-pin').textContent=msg.pin;
+      $('hlb-pin').textContent=msg.pin;
+      const shareURL = buildURL(msg.pin);
+      $('share-url-display').textContent = shareURL;
+      showScreen('scr-lobby');
+      break;
+
+    case 'joined':
+      S.pid=msg.pid; S.name=msg.name; S.pin=msg.pin;
+      $('pw-name').textContent='¡Hola, '+esc(msg.name)+'!';
+      $('pw-pin-display').textContent=msg.pin;
+      showScreen('scr-pwait');
+      break;
+
+    case 'lobby_update':
+      S.totalPlayers=msg.count;
+      $('h-pcount').textContent=msg.count;
+      $('h-pgrid').innerHTML = msg.players.length
+        ? msg.players.map(n=>`<div class="player-chip">${esc(n)}</div>`).join('')
+        : '<div style="font-size:13px;color:var(--muted);grid-column:1/-1">Esperando jugadores...</div>';
+      if($('pw-pcount')) $('pw-pcount').textContent=msg.count+' jugador'+(msg.count!==1?'es':'')+' conectado'+(msg.count!==1?'s':'');
+      break;
+
+    case 'game_starting':
+      startCountdown(msg.countdown||3);
+      break;
+
+    case 'question':
+      showQuestion(msg);
+      break;
+
+    case 'answer_ack':
+      // Player got their own answer confirmed
+      S.myScore=msg.score;
+      break;
+
+    case 'player_answered':
+      // Host gets notified when someone answers
+      if(S.role==='host') updateAnsweredDots(msg.count, S.totalPlayers);
+      break;
+
+    case 'reveal':
+      revealAnswer(msg);
+      break;
+
+    case 'game_over':
+      showFinal(msg.scores);
+      break;
+
+    case 'error':
+      toast(msg.msg||'Error desconocido');
+      break;
+  }
+}
+
+// ─── COUNTDOWN ────────────────────────────────────────────────────────────────
+function startCountdown(from){
+  const overlay=$('countdown-overlay');
+  const num=$('countdown-num');
+  overlay.classList.add('show');
+  let n=from;
+  num.textContent=n;
+  const iv=setInterval(()=>{
+    n--;
+    if(n<=0){ clearInterval(iv); overlay.classList.remove('show'); return; }
+    num.textContent=n;
+  },1000);
+}
+
+// ─── SHOW QUESTION ────────────────────────────────────────────────────────────
+function showQuestion(msg){
+  clearInterval(S.timerInterval);
+  S.qStartTs=msg.ts; S.tpq=msg.tpq; S.qNum=msg.num; S.totalQ=msg.total;
+  S.currentAns=null;
+
+  if(S.role==='host'){
+    $('hq-num').textContent=`P ${msg.num}/${msg.total}`;
+    $('hq-text').textContent=msg.q;
+    $('hq-res').style.display='none';
+    $('hq-nxt').style.display='none';
+    $('hq-answered-row').style.display='none';
+    $('hq-dots').innerHTML='';
+    const opts=$('hq-opts');
+    opts.innerHTML=msg.opts.map((o,i)=>
+      `<button class="opt-btn ${OPT_COLORS[i]}" id="ho-${i}" onclick="hostPickAns(${i},${msg.ans})">
+        <span class="opt-icon">${OPT_ICONS[i]}</span>${esc(o)}</button>`).join('');
+    // Init dots
+    const dots=$('hq-dots');
+    dots.innerHTML=Array(S.totalPlayers).fill('<div class="adot"></div>').join('');
+    $('hq-answered-row').style.display='flex';
+    $('hq-answered-txt').textContent='0 / '+S.totalPlayers;
+    showScreen('scr-hq');
+    setTimer('hq', msg.tpq, msg.ts, ()=>{});
+  } else {
+    $('pq-num').textContent=`P ${msg.num}`;
+    $('pq-sub').textContent=`P ${msg.num} de ${msg.total}`;
+    $('pq-text').textContent=msg.q;
+    $('pq-res').style.display='none';
+    const opts=$('pq-opts');
+    opts.innerHTML=msg.opts.map((o,i)=>
+      `<button class="opt-btn ${OPT_COLORS[i]}" id="po-${i}" onclick="playerPick(${i})">
+        <span class="opt-icon">${OPT_ICONS[i]}</span>${esc(o)}</button>`).join('');
+    showScreen('scr-pq');
+    setTimer('pq', msg.tpq, msg.ts, ()=>{
+      if(!S.currentAns) playerTimeOut();
+    });
+  }
+}
+
+function updateAnsweredDots(count, total){
+  $('hq-answered-txt').textContent=`${count} / ${total}`;
+  const dots=$('hq-dots').querySelectorAll('.adot');
+  dots.forEach((d,i)=>{ if(i<count) d.classList.add('done'); });
+}
+
+function hostPickAns(idx, correct){
+  // Host can tap to preview - just highlight
+}
+
+// ─── PLAYER ANSWER ────────────────────────────────────────────────────────────
+function playerPick(idx){
+  if(S.currentAns!==null) return;
+  S.currentAns=idx;
+  clearInterval(S.timerInterval);
+  // Disable all buttons
+  for(let i=0;i<4;i++){
+    const el=$('po-'+i);
+    if(el) el.disabled=true;
+  }
+  // Visual feedback - dim others
+  for(let i=0;i<4;i++){
+    if(i!==idx){ const el=$('po-'+i); if(el) el.style.opacity='0.4'; }
+  }
+  send({type:'answer', idx});
+}
+
+function playerTimeOut(){
+  if(S.currentAns!==null) return;
+  S.currentAns=-1;
+  clearInterval(S.timerInterval);
+  for(let i=0;i<4;i++){ const el=$('po-'+i); if(el) el.disabled=true; }
+  $('pq-res').innerHTML=`<div class="result-banner wrong"><div class="rb-pts">⏱ Tiempo agotado</div><div class="rb-exp">Sin puntos en esta pregunta</div></div>`;
+  $('pq-res').style.display='block';
+}
+
+// ─── REVEAL ───────────────────────────────────────────────────────────────────
+function revealAnswer(msg){
+  clearInterval(S.timerInterval);
+  if(S.role==='host'){
+    // Reveal on host screen
+    for(let i=0;i<4;i++){
+      const el=$('ho-'+i);
+      if(!el) continue;
+      el.disabled=true;
+      if(i===msg.ans) el.classList.add('reveal-correct');
+      else el.classList.add('reveal-wrong');
+    }
+    $('hq-res').innerHTML=`<div class="result-banner correct">
+      <div class="rb-pts">${msg.answeredCount}/${msg.totalPlayers} respondieron</div>
+      <div class="rb-exp">${esc(msg.exp||'')}</div></div>`;
+    $('hq-res').style.display='block';
+    // Leaderboard snippet
+    const isLast = S.qNum >= S.totalQ;
+    const btn=$('hq-nxt');
+    btn.textContent = isLast ? 'Ver resultados finales' : 'Ver posiciones →';
+    btn.style.display='block';
+
+  } else {
+    // Reveal on player screen
+    const correct = S.currentAns === msg.ans;
+    const pts = msg.scores?.find(s=>s.pid===S.pid)?.score || S.myScore;
+    S.myScore = msg.scores?.find(s=>s.pid===S.pid)?.score ?? S.myScore;
+
+    for(let i=0;i<4;i++){
+      const el=$('po-'+i);
+      if(!el) continue;
+      el.disabled=true;
+      if(i===msg.ans) el.classList.add('reveal-correct');
+      else if(i===S.currentAns && S.currentAns!==msg.ans) el.classList.add('reveal-wrong');
+    }
+
+    const earnedPts = correct && S.currentAns!==-1
+      ? (msg.scores?.find(s=>s.pid===S.pid)?.score ?? S.myScore) - (S.myScore - 0)
+      : 0;
+
+    $('pq-res').innerHTML=`<div class="result-banner ${correct&&S.currentAns!==-1?'correct':'wrong'}">
+      <div class="rb-pts">${correct&&S.currentAns!==-1?'✅ ¡Correcto!':'❌ Incorrecto'}</div>
+      <div class="rb-exp">${esc(msg.exp||'')}</div></div>`;
+    $('pq-res').style.display='block';
+
+    // Move to waiting after 2.5s
+    setTimeout(()=>{
+      $('pwnext-icon').textContent = correct&&S.currentAns!==-1 ? '✅' : S.currentAns===-1 ? '⏱' : '❌';
+      $('pwnext-pts').textContent = correct&&S.currentAns!==-1 ? 'Respuesta correcta' : 'Sin puntos';
+      $('pwnext-total').textContent = S.myScore;
+      showScreen('scr-pwnext');
+    }, 2500);
+  }
+}
+
+// ─── HOST CONTROLS ────────────────────────────────────────────────────────────
+function hostNext(){
+  const isLast = S.qNum >= S.totalQ;
+  if(isLast){
+    // Will receive game_over from server
+    send({type:'next_question'});
+  } else {
+    // Show leaderboard first? or go straight
+    showLbIntermediate();
+  }
+}
+
+function showLbIntermediate(){
+  // Pull current scores from last reveal event - we need to cache them
+  // For now just trigger next question
+  send({type:'next_question'});
+}
+
+function hostLbNext(){ send({type:'next_question'}) }
+
+// ─── FINAL SCREEN ─────────────────────────────────────────────────────────────
+function showFinal(scores){
+  clearInterval(S.timerInterval);
+  if(S.role==='host'){
+    const sorted=sortedScores(scores);
+    const max=sorted[0]?.score||1;
+    $('hf-stats').innerHTML=[
+      ['Jugadores', scores.length],
+      ['Promedio', Math.round(scores.reduce((a,s)=>a+s.score,0)/Math.max(scores.length,1))+' pts'],
+      ['Ganador', sorted[0]?.name||'—'],
+    ].map(([l,v])=>`<div class="stat-card"><div class="sv">${esc(String(v))}</div><div class="sl">${l}</div></div>`).join('');
+    renderLb('hf-list', scores, null, max);
+    showScreen('scr-hfinal');
+  } else {
+    const sorted=sortedScores(scores);
+    const myRank=sorted.findIndex(s=>s.pid===S.pid)+1;
+    const max=sorted[0]?.score||1;
+    $('pf-name').textContent=S.name||'Jugador';
+    $('pf-stats').innerHTML=[
+      ['Tu puntaje', S.myScore+' pts'],
+      ['Posición', '#'+myRank+' / '+scores.length]
+    ].map(([l,v])=>`<div class="stat-card"><div class="sv" style="color:var(--red)">${esc(v)}</div><div class="sl">${l}</div></div>`).join('');
+    renderLb('pf-lb', scores, S.pid, max);
+    showScreen('scr-pfinal');
+  }
+}
+
+// ─── ROOM ACTIONS ─────────────────────────────────────────────────────────────
+function createRoom(){
+  const tpq=parseInt($('sel-tpq').value);
+  const nq=parseInt($('sel-nq').value);
+  S.role='host';
+  connect(()=>{ send({type:'create_room',tpq,nq}); });
+}
+
+function joinRoom(){
+  const name=$('inp-name').value.trim();
+  const pin=$('inp-pin').value.trim();
+  if(!name){ toast('Escribe tu nombre'); return; }
+  if(pin.length!==4){ toast('El PIN debe tener 4 dígitos'); return; }
+  S.role='player'; S.name=name;
+  connect(()=>{ send({type:'join_room',pin,name}); });
+}
+
+function startGame(){ send({type:'start_game'}); }
+function leaveRoom(){ resetAll(); }
+
+// ─── SHARE ────────────────────────────────────────────────────────────────────
+function buildURL(pin){
+  return location.origin + '/?pin=' + pin;
+}
+
+function copyLink(){
+  const url=buildURL(S.pin);
+  navigator.clipboard?.writeText(url).then(()=>toast('¡Enlace copiado!'))
+    .catch(()=>prompt('Copia este enlace:',url));
+}
+
+function shareNative(){
+  const url=buildURL(S.pin);
+  if(navigator.share){
+    navigator.share({title:'Quiz ISO 9001 · Calidad en 3 Segundos',text:`Únete · PIN: ${S.pin}`,url}).catch(()=>{});
+  } else { prompt('Comparte este enlace:',url); }
+}
+
+function showQR(){
+  $('qr-section').style.display='block';
+  const wrap=$('qr-wrap');
+  wrap.innerHTML='';
+  try{
+    new QRCode(wrap,{text:buildURL(S.pin),width:180,height:180,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  } catch(e){ wrap.innerHTML='<p style="color:var(--muted);font-size:13px;padding:20px">QR no disponible</p>'; }
+}
+function hideQR(){ $('qr-section').style.display='none'; }
+
+// ─── TABS ─────────────────────────────────────────────────────────────────────
+function switchTab(t){
+  $('tab-host').classList.toggle('active',t==='host');
+  $('tab-join').classList.toggle('active',t==='join');
+  $('pane-host').style.display=t==='host'?'block':'none';
+  $('pane-join').style.display=t==='join'?'block':'none';
+}
+
+// ─── RESET ────────────────────────────────────────────────────────────────────
+function resetAll(){
+  clearInterval(S.timerInterval);
+  if(S.ws){ S.ws.onclose=null; S.ws.close(); S.ws=null; }
+  Object.assign(S,{role:null,pin:null,name:null,pid:null,myScore:0,timerInterval:null,currentAns:null});
+  $('inp-name').value='';
+  $('inp-pin').value='';
+  showScreen('scr-land');
+}
+
+// ─── AUTO-JOIN FROM URL ───────────────────────────────────────────────────────
+const urlPin = new URLSearchParams(location.search).get('pin');
+if(urlPin){
+  switchTab('join');
+  $('inp-pin').value=urlPin;
+  $('inp-pin').focus();
+}
+</script>
+</body>
+</html>
